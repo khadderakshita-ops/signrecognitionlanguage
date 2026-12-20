@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="container" style="max-width: 520px;">
+  <div class="card card-soft p-4">
+    <h1 class="h3 section-title">Create an account</h1>
+    <div id="formAlert" class="alert d-none"></div>
+    <form id="registerForm" novalidate>
+      <div class="mb-3">
+        <label class="form-label" for="name">Name</label>
+        <input class="form-control" id="name" name="name" required minlength="2">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="email">Email</label>
+        <input class="form-control" id="email" name="email" type="email" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" id="password" name="password" type="password" minlength="8" required>
+      </div>
+      <button class="btn btn-primary w-100" type="submit">Register</button>
+    </form>
+    <p class="mt-3 mb-0">Already registered? <a href="{{ url_for('login_page') }}">Login</a></p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById("registerForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const alertEl = document.getElementById("formAlert");
+  const payload = {
+    name: document.getElementById("name").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    password: document.getElementById("password").value,
+  };
+  const data = await api("/api/auth/register", { method: "POST", body: payload });
+  if (!data.ok) {
+    showAlert(alertEl, data.error || "Registration failed.");
+    return;
+  }
+  showAlert(alertEl, "Account created. Redirecting to login.", "success");
+  setTimeout(() => { window.location.href = "/login"; }, 700);
+});
+</script>
+{% endblock %}

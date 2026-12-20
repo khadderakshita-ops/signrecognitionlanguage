@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<div class="container">
+  <div id="adminLoginCard" class="card card-soft p-4 mb-4" style="max-width: 480px;">
+    <h1 class="h4 section-title">Admin login</h1>
+    <div id="adminAlert" class="alert d-none"></div>
+    <form id="adminLoginForm">
+      <div class="mb-3"><label class="form-label" for="adminUser">Username</label><input class="form-control" id="adminUser" required></div>
+      <div class="mb-3"><label class="form-label" for="adminPass">Password</label><input class="form-control" id="adminPass" type="password" required></div>
+      <button class="btn btn-primary" type="submit">Login as admin</button>
+    </form>
+  </div>
+  <div id="adminPanel" class="d-none">
+    <h1 class="h3 section-title">Admin dashboard</h1>
+    <div class="row g-3 mb-4" id="statsRow"></div>
+    <div class="card card-soft p-3 mb-4">
+      <h2 class="h5">Registered users</h2>
+      <div class="table-responsive"><table class="table mb-0"><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Created</th></tr></thead><tbody id="userBody"></tbody></table></div>
+    </div>
+    <div class="card card-soft p-3 mb-4">
+      <h2 class="h5">Manage sign vocabulary</h2>
+      <form id="signForm" class="row g-2 mb-3">
+        <input type="hidden" id="signId">
+        <div class="col-md-3"><input class="form-control" id="signName" placeholder="Sign name" required></div>
+        <div class="col-md-3"><input class="form-control" id="signMeaning" placeholder="Meaning" required></div>
+        <div class="col-md-2"><input class="form-control" id="signCategory" placeholder="Category" required></div>
+        <div class="col-md-2"><input class="form-control" id="signImage" placeholder="Image path" required></div>
+        <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">Save sign</button></div>
+        <div class="col-12"><input class="form-control" id="signDescription" placeholder="Learning description"></div>
+      </form>
+      <div class="table-responsive"><table class="table mb-0"><thead><tr><th>Name</th><th>Category</th><th>Language</th><th></th></tr></thead><tbody id="signBody"></tbody></table></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

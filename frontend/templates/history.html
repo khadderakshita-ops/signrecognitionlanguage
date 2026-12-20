@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Recognition history{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 section-title mb-0">Recognition history</h1>
+    <button class="btn btn-outline-primary" id="clearHistoryBtn" type="button">Delete all</button>
+  </div>
+  <p class="text-secondary">Demo Mode saves are stored with a Demo label. They are not model confidence scores.</p>
+  <div class="card card-soft p-3">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead><tr><th>Text</th><th>Source</th><th>Time</th><th></th></tr></thead>
+        <tbody id="historyBody"><tr><td colspan="4">Loading...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function loadHistory() {
+  const data = await api("/api/history");
+  const body = document.getElementById("historyBody");
+  if (!data.ok) { body.innerHTML = `<tr><td colspan="4">${data.error}</td></tr>`; return; }
+  if (!data.history.length) { body.innerHTML = `<tr><td colspan="4">No saved recognitions yet.</td></tr>`; return; }
+  body.innerHTML = data.history.map((item) => `
+    <tr>
+      <td>${item.recognized_text}</td>
+      <td>${item.demo ? "Demo Mode" : "Saved result"}</td>
+      <td>${item.timestamp}</td>
+      <td><button class="btn btn-sm btn-outline-primary" data-id="${item.history_id}" type="button">Delete</button></td>
+    </tr>`).join("");
+  body.querySelectorAll("button").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      await api(`/api/history/${btn.dataset.id}`, { method: "DELETE" });
+      loadHistory();
+    });
+  });
+}
+document.getElementById("clearHistoryBtn").addEventListener("click", async () => {
+  await api("/api/history", { method: "DELETE" });
+  loadHistory();
+});
+loadHistory();
+</script>
+{% endblock %}

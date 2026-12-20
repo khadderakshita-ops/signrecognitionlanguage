@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}About project{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="hero">
+    <h1 class="h3 section-title">About this project</h1>
+    <p>This diploma project is a Flask and SQLite web app for Indian Sign Language learning and a live demo walkthrough.</p>
+    <h2 class="h5 mt-4">What works in this version</h2>
+    <ol>
+      <li>Users can register, log in, and log out with hashed passwords.</li>
+      <li>The recognition page can open the webcam after permission is granted.</li>
+      <li>Demo Mode lets a presenter select a labelled ISL sign. That selection is not a machine learning prediction.</li>
+      <li>The selected gloss can be spoken, added to a sentence list, and saved to history.</li>
+      <li>An admin can manage the learning vocabulary and view usage stats.</li>
+    </ol>
+    <h2 class="h5">Limits</h2>
+    <p>No trained recognition model is connected in this version. The sentence list stores isolated words in order. It is not grammatical ISL-to-English translation.</p>
+    <p class="mb-0"><a href="{{ url_for('index') }}">Back to home</a></p>
+  </section>
+</div>
+{% endblock %}

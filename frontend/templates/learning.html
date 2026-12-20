@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Learn ISL{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="hero mb-4">
+    <h1 class="h3 section-title">Sign language learning</h1>
+    <p class="text-secondary mb-2">Every card is labelled Indian Sign Language. INCLUDE stills (CC BY 4.0) are used when a frame has been extracted. Other word cards show the gloss only. Alphabet photos come from RealSign (CC0-1.0) and include both one-handed and two-handed contributor handshapes. Official ISLRTC charts are copyrighted and are linked rather than copied.</p>
+    <div class="d-flex flex-wrap gap-2" id="categoryFilters">
+      <button class="btn btn-primary btn-sm filter-btn" data-category="" type="button">All</button>
+      <button class="btn btn-outline-primary btn-sm filter-btn" data-category="alphabet" type="button">Alphabet</button>
+      <button class="btn btn-outline-primary btn-sm filter-btn" data-category="everyday" type="button">Everyday words</button>
+      <button class="btn btn-outline-primary btn-sm filter-btn" data-category="greetings" type="button">Greetings</button>
+      <button class="btn btn-outline-primary btn-sm filter-btn" data-category="numbers" type="button">Numbers</button>
+      <button class="btn btn-outline-primary btn-sm filter-btn" data-category="family" type="button">Family</button>
+      <button class="btn btn-outline-primary btn-sm filter-btn" data-category="expressions" type="button">Expressions</button>
+    </div>
+  </section>
+  <div class="row g-3" id="signGrid"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function loadSigns(category) {
+  const url = category ? `/api/signs?category=${encodeURIComponent(category)}` : "/api/signs";
+  const data = await api(url);
+  const grid = document.getElementById("signGrid");
+  grid.innerHTML = "";
+  (data.signs || []).forEach((sign) => {
+    const col = document.createElement("div");
+    col.className = "col-sm-6 col-lg-4";
+    col.innerHTML = `
+      <article class="card card-soft p-3 h-100">
+        <img class="sign-thumb mb-2" src="${sign.image_path}" alt="ISL sign for ${sign.sign_name}">
+        <h2 class="h5 mb-1">${sign.sign_name}</h2>
+        <p class="mb-1"><strong>Meaning:</strong> ${sign.meaning}</p>
+        <p class="text-secondary mb-1">${sign.description || ""}</p>
+        <p class="small mb-0">Language: ${sign.language}. Source: ${sign.source || "project"}</p>
+      </article>`;
+    grid.appendChild(col);
+  });
+}
+document.querySelectorAll(".filter-btn").forEach((btn) => {
+  btn.addEventListener("click", () => loadSigns(btn.dataset.category));
+});
+loadSigns("");
+</script>
+{% endblock %}

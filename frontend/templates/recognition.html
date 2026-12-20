@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Live recognition{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="alert alert-info">
+    Demo Mode. The webcam preview is live, but no machine learning model is connected yet.
+    Choose a labelled ISL sign to walk through speech, sentence building, and history.
+  </div>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card card-soft p-3">
+        <h1 class="h4 section-title">Live recognition preview</h1>
+        <p class="text-secondary">Allow camera access to show the webcam. Start, Stop, and Clear control the preview.</p>
+        <video id="webcam" class="video-frame" autoplay playsinline muted></video>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <button class="btn btn-primary" id="startBtn" type="button">Start</button>
+          <button class="btn btn-outline-primary" id="stopBtn" type="button">Stop</button>
+          <button class="btn btn-outline-primary" id="clearBtn" type="button">Clear</button>
+        </div>
+        <div id="cameraAlert" class="alert alert-warning mt-3 d-none"></div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card card-soft p-3 mb-3">
+        <h2 class="h5">Demo Mode</h2>
+        <label class="form-label" for="demoSign">Select an ISL sign</label>
+        <select class="form-select mb-2" id="demoSign"></select>
+        <button class="btn btn-primary mb-3" id="demoBtn" type="button">Use selected sign</button>
+        <p class="status-pill" id="statusPill">Idle</p>
+        <p class="display-6 mb-1" id="predLabel">—</p>
+        <p class="mb-2">Result type: <strong id="predConf">Demo placeholder</strong></p>
+        <p class="text-secondary" id="predMessage">Press Start to begin.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-primary" id="speakBtn" type="button">Speak</button>
+          <button class="btn btn-outline-primary" id="stopSpeakBtn" type="button">Stop speech</button>
+          <button class="btn btn-outline-primary" id="replayBtn" type="button">Replay</button>
+          <button class="btn btn-outline-primary" id="saveBtn" type="button">Save to history</button>
+          <button class="btn btn-outline-primary" id="addSentenceBtn" type="button">Add to sentence</button>
+        </div>
+      </div>
+      <div class="card card-soft p-3">
+        <h2 class="h6">Backend status</h2>
+        <p class="mb-0" id="modelStatus">Checking status...</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/recognition.js') }}"></script>
+{% endblock %}
