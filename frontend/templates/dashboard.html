@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="hero mb-4">
+    <h1 class="h3 section-title">Welcome{% if user_name %}, {{ user_name }}{% endif %}</h1>
+    <p class="text-secondary mb-3">Open the webcam preview, try Demo Mode, study labelled ISL signs, or review saved results.</p>
+    <div class="row g-3">
+      <div class="col-md-3"><a class="btn btn-primary w-100" href="{{ url_for('recognition_page') }}">Start recognition</a></div>
+      <div class="col-md-3"><a class="btn btn-outline-primary w-100" href="{{ url_for('learning_page') }}">Learn signs</a></div>
+      <div class="col-md-3"><a class="btn btn-outline-primary w-100" href="{{ url_for('history_page') }}">History</a></div>
+      <div class="col-md-3"><a class="btn btn-outline-primary w-100" href="{{ url_for('about_page') }}">About</a></div>
+    </div>
+  </section>
+  <div class="card card-soft p-3">
+    <h2 class="h5">Profile</h2>
+    <p class="mb-1" id="profileName">Loading profile...</p>
+    <p class="mb-0 text-secondary" id="profileEmail"></p>
+  </div>
+  <section class="hero mt-4" id="contact">
+    <h2 class="h4 section-title">Contact</h2>
+    <p class="mb-1">Project queries: use the college project guide or the repository issue tracker.</p>
+    <p class="mb-0 text-secondary">This demo stores accounts in a local SQLite database. Do not reuse production passwords.</p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+api("/api/auth/me").then((data) => {
+  if (!data.ok) { window.location.href = "/login"; return; }
+  document.getElementById("profileName").textContent = data.user.name;
+  document.getElementById("profileEmail").textContent = data.user.email + " · joined " + data.user.created_at;
+});
+</script>
+{% endblock %}

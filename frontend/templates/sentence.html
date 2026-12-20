@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Sentence builder{% endblock %}
+{% block content %}
+<div class="container" style="max-width: 760px;">
+  <div class="card card-soft p-4">
+    <h1 class="h3 section-title">Sentence builder</h1>
+    <div class="alert alert-info">This list stores isolated recognized words in order. It is not grammatical ISL-to-English translation. ISL grammar, non-manual markers, and continuous signing are outside the current model.</div>
+    <div class="input-group mb-3">
+      <input class="form-control" id="wordInput" placeholder="Add a recognized word">
+      <button class="btn btn-primary" id="addWordBtn" type="button">Add word</button>
+    </div>
+    <div id="wordList" class="mb-3"></div>
+    <p class="fs-5" id="sentenceText">No words yet.</p>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-outline-primary" id="clearSentenceBtn" type="button">Clear sentence</button>
+      <button class="btn btn-primary" id="speakSentenceBtn" type="button">Speak sentence</button>
+      <button class="btn btn-outline-primary" id="stopSentenceBtn" type="button">Stop</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function render(data) {
+  const list = document.getElementById("wordList");
+  list.innerHTML = "";
+  (data.words || []).forEach((word, index) => {
+    const chip = document.createElement("span");
+    chip.className = "word-chip";
+    chip.innerHTML = `${word} <button class="btn btn-sm btn-link p-0" data-index="${index}" type="button">remove</button>`;
+    list.appendChild(chip);
+  });
+  document.getElementById("sentenceText").textContent = data.sentence || "No words yet.";
+  list.querySelectorAll("button").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const data = await api("/api/sentence/remove", { method: "POST", body: { index: Number(btn.dataset.index) } });
+      render(data);
+    });
+  });
+}
+async function refresh() { render(await api("/api/sentence")); }
+document.getElementById("addWordBtn").addEventListener("click", async () => {
+  const word = document.getElementById("wordInput").value.trim();
+  if (!word) return;
+  render(await api("/api/sentence/add", { method: "POST", body: { word } }));
+  document.getElementById("wordInput").value = "";
+});
+document.getElementById("clearSentenceBtn").addEventListener("click", async () => {
+  render(await api("/api/sentence/clear", { method: "POST" }));
+});
+document.getElementById("speakSentenceBtn").addEventListener("click", () => {
+  speakText(document.getElementById("sentenceText").textContent);
+});
+document.getElementById("stopSentenceBtn").addEventListener("click", stopSpeech);
+refresh();
+</script>
+{% endblock %}

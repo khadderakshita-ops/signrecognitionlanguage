@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}ISL Bridge | Home{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="hero mb-4">
+    <p class="text-primary fw-semibold mb-2">Diploma capstone · Indian Sign Language</p>
+    <h1 class="display-6 section-title">ISL learning and demo recognition</h1>
+    <p class="lead text-secondary">This v1 app lets you register, preview the webcam, walk through a labelled Demo Mode sign, speak the gloss, and save history. A trained recognition model is not connected yet. Isolated signs are not full grammatical translation.</p>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <a class="btn btn-primary" href="{{ url_for('recognition_page') if logged_in else url_for('login_page') }}">Start recognition</a>
+      <a class="btn btn-outline-primary" href="{{ url_for('learning_page') }}">Learn sign language</a>
+      <a class="btn btn-outline-primary" href="{{ url_for('history_page') if logged_in else url_for('login_page') }}">Recognition history</a>
+      <a class="btn btn-outline-primary" href="{{ url_for('about_page') }}">About project</a>
+    </div>
+  </section>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card card-soft p-3 h-100">
+        <h2 class="h5">Webcam preview</h2>
+        <p class="mb-0 text-secondary">The browser asks for camera permission and shows a live preview. Permission errors stay on the page.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card card-soft p-3 h-100">
+        <h2 class="h5">Demo Mode</h2>
+        <p class="mb-0 text-secondary">A presenter can pick a labelled ISL sign, speak it, add it to a sentence list, and save it to SQLite history. This is not a model prediction.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card card-soft p-3 h-100">
+        <h2 class="h5">Learn and review</h2>
+        <p class="mb-0 text-secondary">Study labelled ISL vocabulary, build a word list, and review saved history with timestamps.</p>
+      </div>
+    </div>
+  </div>
+  <section class="hero mt-4" id="contact">
+    <h2 class="h4 section-title">Contact</h2>
+    <p class="mb-1">Project queries: use the college project guide or the repository issue tracker.</p>
+    <p class="mb-0 text-secondary">This demo stores accounts in a local SQLite database. Do not reuse production passwords.</p>
+  </section>
+</div>
+{% endblock %}
